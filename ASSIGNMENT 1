@@ -1,0 +1,124 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMwzS5XFAOrSXkkWfIXkgXT",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/192525126simats-hue/MLA0102---slot-D/blob/main/ASSIGNMENT%201\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Task 5: Testing the Hospital Delivery Agent\n",
+        "\n",
+        "def choose_action(corridor, elevator, urgent):\n",
+        "    if corridor == \"blocked\":\n",
+        "        return \"Stop and choose another route\"\n",
+        "    elif elevator == \"unknown\":\n",
+        "        return \"Wait and check elevator\"\n",
+        "    elif urgent:\n",
+        "        return \"Deliver urgent medicine using a safe route\"\n",
+        "    else:\n",
+        "        return \"Continue routine delivery\"\n",
+        "\n",
+        "# Test 1: Normal operation\n",
+        "print(\"Test 1: Normal Operation\")\n",
+        "print(choose_action(\"clear\", \"available\", False))\n",
+        "\n",
+        "# Test 2: Unexpected obstacle\n",
+        "print(\"\\nTest 2: Unexpected Obstacle\")\n",
+        "print(choose_action(\"blocked\", \"available\", False))\n",
+        "\n",
+        "# Test 3: Urgent delivery\n",
+        "print(\"\\nTest 3: Urgent Delivery\")\n",
+        "print(choose_action(\"clear\", \"available\", True))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "4GM-E7J2ajKx",
+        "outputId": "b2ebe907-7f26-4c92-be5d-969f15406170"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Test 1: Normal Operation\n",
+            "Continue routine delivery\n",
+            "\n",
+            "Test 2: Unexpected Obstacle\n",
+            "Stop and choose another route\n",
+            "\n",
+            "Test 3: Urgent Delivery\n",
+            "Deliver urgent medicine using a safe route\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Simple hospital delivery agent\n",
+        "\n",
+        "def choose_action(corridor, elevator, urgent):\n",
+        "    if corridor == \"blocked\":\n",
+        "        return \"Stop and choose another route\"\n",
+        "    elif elevator == \"unknown\":\n",
+        "        return \"Wait and check elevator\"\n",
+        "    elif urgent:\n",
+        "        return \"Deliver urgent medicine using a safe route\"\n",
+        "    else:\n",
+        "        return \"Continue routine delivery\"\n",
+        "\n",
+        "# Example situations\n",
+        "print(choose_action(\"clear\", \"available\", False))\n",
+        "print(choose_action(\"blocked\", \"available\", False))\n",
+        "print(choose_action(\"clear\", \"unknown\", False))\n",
+        "print(choose_action(\"clear\", \"available\", True))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0wo_cYDrgoLl",
+        "outputId": "38f4501f-0474-46ec-c3a5-5e1359e16fdb"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Continue routine delivery\n",
+            "Stop and choose another route\n",
+            "Wait and check elevator\n",
+            "Deliver urgent medicine using a safe route\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
